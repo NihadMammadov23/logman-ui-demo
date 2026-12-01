@@ -50,6 +50,9 @@ body {
   font-feature-settings: "tnum";
 }
 
+/* Glass surfaces live in the components layer so per-element utilities
+   (e.g. a solid bg-accent card) can override them. */
+@layer components {
 /* Frosted surface: cards, panels */
 .glass-card {
   background: rgb(255 255 255 / 0.62);
@@ -68,6 +71,7 @@ body {
   -webkit-backdrop-filter: blur(24px) saturate(1.4);
   border: 1px solid rgb(255 255 255 / 0.9);
   box-shadow: 0 16px 40px -12px rgb(30 50 90 / 0.25);
+}
 }
 
 .scroll-thin::-webkit-scrollbar {

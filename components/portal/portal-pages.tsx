@@ -52,7 +52,7 @@ export function PortalDashboard() {
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">
-        <Card className="relative overflow-hidden border-accent/15 bg-accent p-5 text-white md:col-span-2">
+        <Card className="relative overflow-hidden border-white/30 bg-accent p-5 text-white shadow-[0_14px_34px_-12px_rgba(0,119,252,.55)] md:col-span-2">
           <p className="text-[12px] font-medium uppercase tracking-wide text-white/70">Next appointment</p>
           {next ? (
             <>
