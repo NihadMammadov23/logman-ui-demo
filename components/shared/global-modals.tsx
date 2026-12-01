@@ -43,11 +43,11 @@ export function NewAppointmentModal({ open, onClose }: { open: boolean; onClose:
           <Select value={branches[0].name} onChange={() => {}} options={branches.filter((b) => b.status === "Open").map((b) => b.name)} className="w-full" />
         </Field>
         <Field label="Duration & price" hint="Calculated from the selected service">
-          <div className="num flex h-9 items-center rounded-lg border border-line bg-[#fafbfc] px-3 text-[13px] text-muted">{service.duration} min · ₼{service.price}</div>
+          <div className="num flex h-9 items-center rounded-lg border border-line bg-white/40 px-3 text-[13px] text-muted">{service.duration} min · ₼{service.price}</div>
         </Field>
         <div className="sm:col-span-2">
           <Field label="Notes">
-            <textarea rows={3} placeholder="Add internal notes for the care team…" className="w-full resize-none rounded-lg border border-line bg-white px-3 py-2 text-[13px] placeholder:text-[#a3a9b0] focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/10" />
+            <textarea rows={3} placeholder="Add internal notes for the care team…" className="w-full resize-none rounded-xl border border-white/80 bg-white/70 px-3 py-2 text-[13px] placeholder:text-[#a3a9b0] focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/10" />
           </Field>
         </div>
       </div>

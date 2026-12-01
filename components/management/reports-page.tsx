@@ -58,7 +58,7 @@ export function ReportsPage() {
               <div><h3 className="text-[14px] font-semibold tracking-tight">{r.title}</h3><p className="mt-0.5 text-[12.5px] text-muted">{r.desc}</p></div>
               <ArrowUpRight className="size-4 text-[#b4bac1] transition-colors group-hover:text-accent" />
             </div>
-            <div className="mt-4 h-[84px] rounded-lg bg-[#fafbfc] px-2 py-1.5"><Mini r={r} /></div>
+            <div className="mt-4 h-[84px] rounded-lg bg-white/40 px-2 py-1.5"><Mini r={r} /></div>
             <div className="mt-4 flex items-center justify-between text-[12px]">
               <span className="num font-medium text-ink">{r.metric}</span>
               <span className="text-muted">Updated {r.updated.toLowerCase()}</span>

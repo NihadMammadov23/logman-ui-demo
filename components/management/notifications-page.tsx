@@ -26,7 +26,7 @@ export function NotificationsPage() {
             const Icon = icons[n.kind] ?? Bell;
             return (
               <li key={n.id}>
-                <button onClick={() => setItems((l) => l.map((x) => (x.id === n.id ? { ...x, unread: false } : x)))} className={cn("flex w-full items-start gap-3.5 border-b border-line px-5 py-4 text-left transition-colors last:border-b-0 hover:bg-[#fafbfc]", n.unread && "bg-accent-soft/20")}>
+                <button onClick={() => setItems((l) => l.map((x) => (x.id === n.id ? { ...x, unread: false } : x)))} className={cn("flex w-full items-start gap-3.5 border-b border-line px-5 py-4 text-left transition-colors last:border-b-0 hover:bg-white/50", n.unread && "bg-accent-soft/20")}>
                   <span className={cn("mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg", n.unread ? "bg-accent-soft text-accent" : "bg-black/[0.04] text-muted")}><Icon className="size-4" /></span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2"><span className="text-[13.5px] font-medium">{n.title}</span>{n.unread && <span className="size-1.5 rounded-full bg-accent" />}</span>

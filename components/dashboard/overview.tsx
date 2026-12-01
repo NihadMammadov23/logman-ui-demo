@@ -13,6 +13,62 @@ import { azn } from "@/lib/utils";
 
 const RANGES = ["Last 7 days", "Last 30 days", "This quarter", "Year to date"];
 
+const pct = (cur: number, prev: number) => ((cur - prev) / prev) * 100;
+
+function MiniRevenue({ title, value, delta, compare, data, color }: { title: string; value: number; delta: number; compare: string; data: number[]; color: string }) {
+  const up = delta >= 0;
+  return (
+    <div className="flex min-w-0 flex-col rounded-[22px] border border-white/80 bg-white/55 p-4 shadow-[0_8px_24px_-12px_rgba(30,50,90,.25)] backdrop-blur-2xl">
+      <p className="text-[12.5px] font-medium text-ink">{title}</p>
+      <div className="-mx-1 mt-2 h-12">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={data.map((v, i) => ({ i, v }))} margin={{ top: 4, right: 4, left: 4, bottom: 4 }}>
+            <Line type="monotone" dataKey="v" stroke={color} strokeWidth={2} dot={false} isAnimationActive={false} />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="mt-2 flex items-baseline gap-2">
+        <p className="num text-[22px] font-semibold leading-none tracking-tight">{azn(value)}</p>
+        <span className={`num text-[11.5px] font-medium ${up ? "text-accent" : "text-danger"}`}>{up ? "+" : "−"}{Math.abs(delta).toFixed(1)}%</span>
+      </div>
+      <p className="mt-1.5 text-[11.5px] text-muted">Compared to <span className="font-medium text-ink">{compare}</span></p>
+    </div>
+  );
+}
+
+function RevenueHero() {
+  const year = revenueMonthly.reduce((s, d) => s + d.current, 0);
+  const yearPrev = revenueMonthly.reduce((s, d) => s + d.previous, 0);
+  const month = revenueMonthly[revenueMonthly.length - 1];
+  const week = revenueWeekly[revenueWeekly.length - 1];
+  const day = revenueDaily[revenueDaily.length - 1];
+  return (
+    <Card className="relative overflow-hidden p-5 md:p-6">
+      {/* decorative glow */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-20 -top-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,119,252,.45),transparent_65%)] blur-2xl" />
+        <div className="absolute right-[30%] top-10 size-[300px] rounded-full bg-[radial-gradient(circle,rgba(140,110,255,.35),transparent_65%)] blur-2xl" />
+        <div className="absolute -bottom-32 right-[10%] size-[340px] rounded-full bg-[radial-gradient(circle,rgba(0,200,255,.3),transparent_65%)] blur-2xl" />
+      </div>
+      <div className="relative grid gap-4 lg:grid-cols-[minmax(200px,1fr)_3fr] lg:items-center">
+        <div className="py-2">
+          <p className="text-[13px] font-medium text-muted">Revenue this year</p>
+          <p className="num mt-2 text-[40px] font-semibold leading-none tracking-tight">{azn(year)}</p>
+          <p className="mt-3 flex items-center gap-2 text-[12px] text-muted">
+            <span className="num rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-white">+{pct(year, yearPrev).toFixed(1)}%</span>
+            vs last year
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <MiniRevenue title="This month" value={month.current} delta={pct(month.current, month.previous)} compare="last month" data={revenueDaily.map((d) => d.current)} color="#0077FC" />
+          <MiniRevenue title="This week" value={week.current} delta={pct(week.current, week.previous)} compare="last week" data={revenueWeekly.map((d) => d.current)} color="#7B5CFF" />
+          <MiniRevenue title="Today" value={day.current} delta={pct(day.current, day.previous)} compare="yesterday" data={revenueDaily.slice(-10).map((d) => d.current)} color="#00A3FF" />
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 function RevenueOverview() {
   const [mode, setMode] = React.useState<"daily" | "weekly" | "monthly">("daily");
   const data = mode === "daily" ? revenueDaily : mode === "weekly" ? revenueWeekly : revenueMonthly;
@@ -184,7 +240,7 @@ function RecentPatients() {
       <ul className="px-3 pb-3 pt-2">
         {list.map((p) => (
           <li key={p.id}>
-            <Link href={`/patients/${p.id}`} className="flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-[#fafbfc]">
+            <Link href={`/patients/${p.id}`} className="flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-white/50">
               <Avatar name={p.name} size={32} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-medium">{p.name}</p>
@@ -274,8 +330,9 @@ export function Overview() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-        <Stat label="Total revenue" value={azn(48250)} delta={12.8} spark={[32, 36, 34, 40, 39, 44, 48]} />
+      <RevenueHero />
+
+      <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         <Stat label="Total appointments" value="342" delta={8.2} spark={[28, 30, 29, 32, 31, 34, 34]} />
         <Stat label="Total patients" value="1,284" delta={14.5} spark={[10, 11, 11.6, 12, 12.2, 12.6, 12.8]} />
         <Stat label="New patients" value="86" delta={10.3} spark={[52, 61, 58, 72, 79, 86]} />
@@ -283,7 +340,7 @@ export function Overview() {
         <Stat label="Completion rate" value="94.8%" delta={2.4} spark={[91, 92, 92.5, 93, 94, 94.8]} />
       </div>
 
-      <div className="mt-3 grid grid-cols-12 gap-3">
+      <div className="mt-4 grid grid-cols-12 gap-4">
         <RevenueOverview />
         <AppointmentStats />
         <RevenueByService />

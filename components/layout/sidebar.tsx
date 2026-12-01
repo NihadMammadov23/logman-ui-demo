@@ -20,8 +20,8 @@ function SidebarBody({ collapsed, onNavigate }: { collapsed: boolean; onNavigate
           align="left"
           width={248}
           trigger={({ toggle }) => (
-            <button onClick={toggle} className={cn("flex w-full items-center gap-2.5 rounded-lg border border-line bg-white px-2.5 py-2 text-left shadow-[0_1px_2px_rgba(23,25,28,.03)] transition-colors hover:bg-[#fafbfc]", collapsed && "justify-center px-0")}>
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-accent-soft text-[11px] font-semibold text-accent">A</span>
+            <button onClick={toggle} className={cn("flex w-full items-center gap-2.5 rounded-2xl border border-white/80 bg-white/60 px-2.5 py-2 text-left transition-colors hover:bg-white/80", collapsed && "justify-center px-0")}>
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[11px] font-semibold text-accent">A</span>
               {!collapsed && (
                 <>
                   <span className="min-w-0 flex-1">
@@ -48,7 +48,7 @@ function SidebarBody({ collapsed, onNavigate }: { collapsed: boolean; onNavigate
         {NAV.map((group) => (
           <div key={group.label}>
             {!collapsed ? (
-              <p className="mb-1 px-2.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#9aa1a9]">{group.label}</p>
+              <p className="mb-1.5 px-3.5 text-[11.5px] font-medium text-[#97a0ad]">{group.label}</p>
             ) : (
               <div className="mx-3 mb-2 h-px bg-line" />
             )}
@@ -61,16 +61,16 @@ function SidebarBody({ collapsed, onNavigate }: { collapsed: boolean; onNavigate
                       href={item.href}
                       onClick={onNavigate}
                       className={cn(
-                        "flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-medium transition-colors",
+                        "flex h-10 items-center gap-3 rounded-full px-3.5 text-[13.5px] font-medium transition-colors",
                         collapsed && "justify-center px-0",
                         active
-                          ? "border border-white bg-white/80 text-ink shadow-[0_1px_3px_rgba(23,25,28,.08)] backdrop-blur"
-                          : "border border-transparent text-[#5c636b] hover:bg-black/[0.035] hover:text-ink"
+                          ? "border border-white bg-white/85 text-ink shadow-[0_4px_14px_-4px_rgba(30,50,90,.18)]"
+                          : "border border-transparent text-[#4d5664] hover:bg-white/50 hover:text-ink"
                       )}
                     >
-                      <item.icon className={cn("size-[17px] shrink-0", active ? "text-accent" : "text-[#8a9199]")} strokeWidth={1.8} />
+                      <item.icon className={cn("size-[18px] shrink-0", active ? "text-accent" : "text-[#7d8695]")} strokeWidth={1.8} />
                       {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
-                      {!collapsed && item.badge && <span className="num rounded-md bg-accent px-1.5 py-px text-[10.5px] font-semibold text-white">{item.badge}</span>}
+                      {!collapsed && item.badge && <span className="num rounded-full bg-accent px-2 py-px text-[10.5px] font-semibold text-white">{item.badge}</span>}
                     </Link>
                     {collapsed && (
                       <span className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 -translate-y-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[12px] font-medium text-white opacity-0 shadow-lg transition-opacity group-hover/item:opacity-100">
@@ -86,12 +86,12 @@ function SidebarBody({ collapsed, onNavigate }: { collapsed: boolean; onNavigate
       </nav>
 
       {/* User */}
-      <div className={cn("border-t border-line p-3", collapsed && "p-2")}>
+      <div className={cn("p-3", collapsed && "p-2")}>
         <Popover
           align="left"
           width={236}
           trigger={({ toggle }) => (
-            <button onClick={toggle} className={cn("flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-black/[0.035]", collapsed && "justify-center")}>
+            <button onClick={toggle} className={cn("flex w-full items-center gap-2.5 rounded-2xl p-1.5 text-left transition-colors hover:bg-white/60", collapsed && "justify-center")}>
               <Avatar name="Rashad Mammadov" size={30} />
               {!collapsed && (
                 <span className="min-w-0 flex-1">
@@ -124,8 +124,8 @@ export function Sidebar() {
   return (
     <>
       {/* Desktop */}
-      <aside className={cn("fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-line bg-[#fbfbfc] transition-[width] duration-200 lg:flex", collapsed ? "w-[68px]" : "w-[248px]")}>
-        <div className={cn("flex h-14 items-center justify-between px-4", collapsed && "justify-center px-0")}>
+      <aside className={cn("glass-card fixed inset-y-3 left-3 z-30 hidden flex-col rounded-3xl transition-[width] duration-200 lg:flex", collapsed ? "w-[68px]" : "w-[236px]")}>
+        <div className={cn("flex h-16 items-center justify-between px-5", collapsed && "justify-center px-0")}>
           <Logo collapsed={collapsed} />
           {!collapsed && (
             <button onClick={() => setCollapsed(true)} aria-label="Collapse sidebar" className="rounded-md p-1 text-muted transition-colors hover:bg-black/5 hover:text-ink">
@@ -145,8 +145,8 @@ export function Sidebar() {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-[#17191c]/30 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-[272px] flex-col bg-[#fbfbfc] shadow-2xl">
-            <div className="flex h-14 items-center justify-between px-4">
+          <aside className="glass absolute inset-y-2 left-2 flex w-[272px] flex-col rounded-3xl">
+            <div className="flex h-16 items-center justify-between px-5">
               <Logo />
               <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="rounded-md p-1 text-muted hover:bg-black/5"><X className="size-4" /></button>
             </div>

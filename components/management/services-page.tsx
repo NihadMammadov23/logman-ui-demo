@@ -52,8 +52,8 @@ export function ServicesPage() {
           <Field label="Assigned doctor"><Select value={svc ? doctorById(svc.doctorId).name : doctors[0].name} onChange={() => {}} options={doctors.map((d) => d.name)} className="w-full" /></Field>
           <Field label="Duration (minutes)"><Input type="number" defaultValue={svc?.duration ?? 30} /></Field>
           <Field label="Price (AZN)"><Input type="number" defaultValue={svc?.price ?? ""} placeholder="0" /></Field>
-          <div className="sm:col-span-2"><Field label="Description"><textarea rows={3} defaultValue={svc?.description} className="w-full resize-none rounded-lg border border-line bg-white px-3 py-2 text-[13px] focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/10" /></Field></div>
-          <div className="flex items-center justify-between rounded-lg border border-line bg-[#fafbfc] px-3.5 py-3 sm:col-span-2">
+          <div className="sm:col-span-2"><Field label="Description"><textarea rows={3} defaultValue={svc?.description} className="w-full resize-none rounded-xl border border-white/80 bg-white/70 px-3 py-2 text-[13px] focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/10" /></Field></div>
+          <div className="flex items-center justify-between rounded-lg border border-line bg-white/40 px-3.5 py-3 sm:col-span-2">
             <div><p className="text-[13px] font-medium">Available for booking</p><p className="text-[12px] text-muted">Inactive services are hidden from the booking flow.</p></div>
             <Toggle checked={active} onChange={setActive} />
           </div>

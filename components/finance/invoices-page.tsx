@@ -25,7 +25,7 @@ export function InvoicePreview({ inv }: { inv: Invoice }) {
         <div><p className="text-[11px] uppercase tracking-wide text-muted">From</p><p className="mt-1 font-medium">Aurelia Medical & Aesthetic Clinic</p><p className="text-muted">28 Nizami Street, Sabail<br />Baku, Azerbaijan<br />+994 12 498 20 20</p></div>
         <div className="text-right"><p className="text-[11px] uppercase tracking-wide text-muted">Billed to</p><p className="mt-1 font-medium">{p.name}</p><p className="text-muted">{p.phone}<br />{p.email}</p></div>
       </div>
-      <div className="mt-5 grid grid-cols-3 gap-3 rounded-lg bg-[#fafbfc] p-3 text-[12.5px]">
+      <div className="mt-5 grid grid-cols-3 gap-3 rounded-lg bg-white/40 p-3 text-[12.5px]">
         <div><p className="text-muted">Issued</p><p className="num font-medium">{fmtDate(inv.issued, { day: "numeric", month: "short", year: "numeric" })}</p></div>
         <div><p className="text-muted">Due</p><p className="num font-medium">{fmtDate(inv.due, { day: "numeric", month: "short", year: "numeric" })}</p></div>
         <div className="text-right"><p className="text-muted">Status</p><Badge tone={tone(inv.status)}>{inv.status}</Badge></div>

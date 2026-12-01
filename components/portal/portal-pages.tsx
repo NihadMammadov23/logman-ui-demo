@@ -73,7 +73,7 @@ export function PortalDashboard() {
 
       <div className="mt-3 grid gap-3 md:grid-cols-4">
         {[{ i: CalendarClock, l: "Book a visit" }, { i: FileText, l: "Request records" }, { i: Pill, l: "Prescriptions" }, { i: Phone, l: "Contact clinic" }].map((x) => (
-          <button key={x.l} className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3.5 text-left text-[13px] font-medium shadow-[0_1px_2px_rgba(23,25,28,.03)] transition-colors hover:bg-[#fafbfc]">
+          <button key={x.l} className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3.5 text-left text-[13px] font-medium shadow-[0_1px_2px_rgba(23,25,28,.03)] transition-colors hover:bg-white/50">
             <span className="flex size-8 items-center justify-center rounded-lg bg-accent-soft/70 text-accent"><x.i className="size-4" /></span>{x.l}
           </button>
         ))}

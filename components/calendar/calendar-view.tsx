@@ -124,7 +124,7 @@ function MonthView({ date, list, onOpen, onPickDay }: { date: string; list: Appo
   const month = parse(date).getUTCMonth();
   return (
     <div>
-      <div className="grid grid-cols-7 border-b border-line bg-[#fafbfc] text-center text-[11.5px] font-medium uppercase tracking-wide text-muted">
+      <div className="grid grid-cols-7 border-b border-line bg-white/40 text-center text-[11.5px] font-medium uppercase tracking-wide text-muted">
         {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <div key={d} className="py-2">{d}</div>)}
       </div>
       <div className="grid grid-cols-7">
@@ -132,7 +132,7 @@ function MonthView({ date, list, onOpen, onPickDay }: { date: string; list: Appo
           const items = list.filter((a) => a.date === d);
           const inMonth = parse(d).getUTCMonth() === month;
           return (
-            <div key={d} className={cn("min-h-[64px] border-b border-r border-line p-1.5 md:min-h-[112px]", !inMonth && "bg-[#fafbfc]/70", "[&:nth-child(7n)]:border-r-0")}>
+            <div key={d} className={cn("min-h-[64px] border-b border-r border-line p-1.5 md:min-h-[112px]", !inMonth && "bg-white/20", "[&:nth-child(7n)]:border-r-0")}>
               <button onClick={() => onPickDay(d)} className={cn("num mb-1 flex size-6 items-center justify-center rounded-full text-[12px] hover:bg-black/5", d === TODAY ? "bg-accent font-semibold text-white hover:bg-accent" : inMonth ? "text-ink" : "text-[#b4bac1]")}>
                 {parse(d).getUTCDate()}
               </button>
@@ -175,7 +175,7 @@ function AgendaView({ dates, list, onOpen }: { dates: string[]; list: Appointmen
               const svc = serviceById(a.serviceId);
               return (
                 <li key={a.id}>
-                  <button onClick={() => onOpen(a)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-line bg-white px-3 py-2.5 text-left transition-colors hover:bg-[#fafbfc]">
+                  <button onClick={() => onOpen(a)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-line bg-white px-3 py-2.5 text-left transition-colors hover:bg-white/50">
                     <span className="h-8 w-[3px] rounded-full" style={{ background: catStyle[svc.category].bar }} />
                     <span className="num w-[86px] text-[12.5px] text-muted">{a.start}–{endTime(a.start, a.duration)}</span>
                     <span className="flex min-w-[150px] flex-1 items-center gap-2 text-[13px] font-medium"><Avatar name={patientById(a.patientId).name} size={24} />{patientById(a.patientId).name}</span>
@@ -253,7 +253,7 @@ export function CalendarView() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line bg-[#fafbfc] px-4 py-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line bg-white/40 px-4 py-2">
           {(Object.keys(catStyle) as Service["category"][]).map((c) => (
             <span key={c} className="flex items-center gap-1.5 text-[11.5px] text-muted"><span className="size-2 rounded-sm" style={{ background: catStyle[c].bar }} />{c}</span>
           ))}

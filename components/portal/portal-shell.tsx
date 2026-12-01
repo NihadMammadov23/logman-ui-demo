@@ -12,15 +12,15 @@ import { cn } from "@/lib/utils";
 export function PortalShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   return (
-    <div className="min-h-screen bg-bg pb-20 md:pb-0">
-      <header className="sticky top-0 z-30 border-b border-line bg-white/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-[1080px] items-center gap-6 px-4 md:px-6">
+    <div className="min-h-screen pb-20 md:pb-0">
+      <header className="sticky top-3 z-30 mx-3 mt-3 md:mx-auto md:max-w-[1080px]"><div className="glass-card rounded-full">
+        <div className="flex h-14 items-center gap-6 px-4 md:px-5">
           <Logo />
           <nav className="hidden flex-1 items-center gap-1 md:flex">
             {PORTAL_NAV.map((n) => {
               const active = pathname === n.href;
               return (
-                <Link key={n.href} href={n.href} className={cn("flex h-8 items-center gap-2 rounded-lg px-3 text-[13px] font-medium transition-colors", active ? "bg-accent-soft/70 text-accent" : "text-[#5c636b] hover:bg-black/[0.04] hover:text-ink")}>
+                <Link key={n.href} href={n.href} className={cn("flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium transition-colors", active ? "bg-white/90 text-accent shadow-[0_2px_10px_-3px_rgba(30,50,90,.15)]" : "text-[#4d5664] hover:bg-white/50 hover:text-ink")}>
                   <n.icon className="size-4" strokeWidth={1.8} />{n.label}
                 </Link>
               );
@@ -32,7 +32,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
             <Link href="/overview" aria-label="Back to clinic view" title="Switch to clinic view" className="rounded-lg p-2 text-muted hover:bg-black/5"><LogOut className="size-4" /></Link>
           </div>
         </div>
-      </header>
+      </div></header>
       <main className="mx-auto max-w-[1080px] px-4 py-6 md:px-6 md:py-8">{children}</main>
 
       {/* Mobile bottom nav */}

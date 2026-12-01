@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #f7f9f8;
+  --color-bg: transparent;
   --color-surface: #ffffff;
-  --color-ink: #171c1a;
-  --color-muted: #77817c;
+  --color-ink: #141a24;
+  --color-muted: #6b7584;
 
   /* Logman Brand */
   --color-accent: #0077fc;
@@ -12,7 +12,7 @@
   --color-accent-hover: #005fcc;
 
   /* Status Colors */
-  --color-line: #e8edea;
+  --color-line: rgb(20 40 80 / 0.08);
   --color-success: #0077fc;
   --color-warning: #d99a38;
   --color-danger: #d65c5c;
@@ -27,12 +27,22 @@
 
 html,
 body {
-  background: #f7f8fa;
-  color: #17191c;
+  color: #141a24;
   font-family: var(--font-sans);
   font-size: 13.5px;
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv11", "ss01";
+}
+
+/* Soft blue-grey backdrop with faint color glows — what the glass surfaces blur */
+body {
+  background-color: #e9edf3;
+  background-image:
+    radial-gradient(900px 600px at 85% -10%, rgb(0 119 252 / 0.14), transparent 60%),
+    radial-gradient(700px 500px at -5% 30%, rgb(150 120 255 / 0.1), transparent 60%),
+    radial-gradient(800px 600px at 60% 110%, rgb(0 180 255 / 0.1), transparent 60%),
+    linear-gradient(180deg, #eef1f6 0%, #e4e9f0 100%);
+  background-attachment: fixed;
 }
 
 .num {
@@ -40,12 +50,24 @@ body {
   font-feature-settings: "tnum";
 }
 
+/* Frosted surface: cards, panels */
+.glass-card {
+  background: rgb(255 255 255 / 0.62);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.8) inset,
+    0 10px 30px -14px rgb(30 50 90 / 0.18);
+}
+
+/* Floating overlays: popovers, drawers, modals, tooltips */
 .glass {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid rgba(233, 235, 239, 0.9);
-  box-shadow: 0 8px 28px -10px rgba(23, 25, 28, 0.14);
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: 0 16px 40px -12px rgb(30 50 90 / 0.25);
 }
 
 .scroll-thin::-webkit-scrollbar {
@@ -53,6 +75,6 @@ body {
   height: 6px;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
-  background: #dfe2e7;
+  background: rgb(20 40 80 / 0.15);
   border-radius: 8px;
 }

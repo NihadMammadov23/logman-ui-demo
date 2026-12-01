@@ -136,7 +136,7 @@ export function SettingsPage() {
               <p className="mb-2 text-[12px] font-medium text-[#4a5058]">Theme</p>
               <div className="grid max-w-md grid-cols-3 gap-3">
                 {["Light", "Dark", "System"].map((t) => (
-                  <button key={t} onClick={() => setTheme(t)} className={cn("rounded-xl border p-2 text-left transition-colors", theme === t ? "border-accent ring-2 ring-accent/15" : "border-line hover:bg-[#fafbfc]")}>
+                  <button key={t} onClick={() => setTheme(t)} className={cn("rounded-xl border p-2 text-left transition-colors", theme === t ? "border-accent ring-2 ring-accent/15" : "border-line hover:bg-white/50")}>
                     <div className={cn("h-14 rounded-lg border border-line", t === "Dark" ? "bg-[#17191c]" : t === "System" ? "bg-gradient-to-r from-white to-[#17191c]" : "bg-[#f7f8fa]")} />
                     <p className="mt-2 px-1 text-[12.5px] font-medium">{t}</p>
                   </button>

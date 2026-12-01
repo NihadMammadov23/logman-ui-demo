@@ -70,7 +70,7 @@ export function TransactionsPage() {
       <Drawer open={!!open} onClose={() => setOpen(null)} title={open ? open.id : ""} sub={open ? fmtDate(open.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : ""} footer={<><Button><Printer className="size-3.5 text-muted" />Receipt</Button>{open?.type === "Income" && <Button variant="danger"><RotateCcw className="size-3.5" />Refund</Button>}</>}>
         {open && (
           <div>
-            <div className="rounded-xl border border-line bg-[#fafbfc] p-5 text-center">
+            <div className="rounded-xl border border-line bg-white/40 p-5 text-center">
               <p className="text-[12px] text-muted">{open.type === "Income" ? "Amount received" : "Amount paid"}</p>
               <p className={`num mt-1 text-[30px] font-semibold tracking-tight ${open.amount > 0 ? "text-[#005fcc]" : ""}`}>{open.amount > 0 ? "+" : "−"}{azn(Math.abs(open.amount), { decimals: 2 })}</p>
               <div className="mt-2"><Badge tone={tone(open.status)}>{open.status}</Badge></div>

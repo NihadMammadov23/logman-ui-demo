@@ -9,11 +9,11 @@ import { cn } from "@/lib/utils";
 function Frame({ children }: { children: React.ReactNode }) {
   const { collapsed, newAppt, setNewAppt, newPatient, setNewPatient } = useShell();
   return (
-    <div className="min-h-screen bg-bg">
+    <div className="min-h-screen">
       <Sidebar />
       <Topbar />
-      <main className={cn("pt-14 transition-[padding] duration-200", collapsed ? "lg:pl-[68px]" : "lg:pl-[248px]")}>
-        <div className="mx-auto max-w-[1520px] px-4 py-6 lg:px-8">{children}</div>
+      <main className={cn("pt-16 transition-[padding] duration-200", collapsed ? "lg:pl-[92px]" : "lg:pl-[260px]")}>
+        <div className="mx-auto max-w-[1520px] px-4 py-6 lg:px-6">{children}</div>
       </main>
       <NewAppointmentModal open={newAppt} onClose={() => setNewAppt(false)} />
       <AddPatientModal open={newPatient} onClose={() => setNewPatient(false)} />

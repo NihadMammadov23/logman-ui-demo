@@ -10,7 +10,7 @@ export function PageHeader({ title, sub, actions, className }: { title: string; 
   return (
     <div className={cn("mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div>
-        <h1 className="text-[20px] font-semibold tracking-tight text-ink">{title}</h1>
+        <h1 className="text-[24px] font-semibold tracking-tight text-ink">{title}</h1>
         {sub && <p className="mt-0.5 text-[13px] text-muted">{sub}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -21,12 +21,12 @@ export function PageHeader({ title, sub, actions, className }: { title: string; 
 export function Stat({ label, value, delta, invert, sub, spark }: { label: string; value: string; delta?: number; invert?: boolean; sub?: string; spark?: number[] }) {
   const good = delta === undefined ? true : invert ? delta < 0 : delta >= 0;
   return (
-    <Card className="p-4">
-      <p className="text-[12px] font-medium text-muted">{label}</p>
-      <div className="mt-2 flex items-end justify-between gap-2">
-        <p className="num text-[22px] font-semibold leading-none tracking-tight text-ink">{value}</p>
+    <Card className="p-5">
+      <p className="text-[12.5px] font-medium text-muted">{label}</p>
+      <div className="mt-3 flex items-end justify-between gap-2">
+        <p className="num text-[26px] font-semibold leading-none tracking-tight text-ink">{value}</p>
         {delta !== undefined && (
-          <span className={cn("num inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11.5px] font-medium", good ? "bg-success/10 text-[#005fcc]" : "bg-danger/10 text-[#b84444]")}>
+          <span className={cn("num inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11.5px] font-medium", good ? "bg-success/10 text-[#005fcc]" : "bg-danger/10 text-[#b84444]")}>
             {delta >= 0 ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
             {Math.abs(delta).toFixed(1)}%
           </span>
@@ -59,7 +59,7 @@ export function StatusBadge({ status }: { status: ApptStatus }) {
 export function ChartTooltip({ active, payload, label, money = true }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string; money?: boolean }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="glass rounded-lg px-3 py-2 text-[12px]">
+    <div className="glass rounded-xl px-3 py-2 text-[12px]">
       {label && <p className="mb-1 font-medium text-ink">{label}</p>}
       {payload.map((p, i) => (
         <p key={i} className="num flex items-center gap-2 text-muted">

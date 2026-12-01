@@ -29,7 +29,7 @@ export function AppointmentDrawer({ appt, onClose }: { appt: Appointment | null;
     >
       {a && patient && doctor && service && branch && (
         <div className="space-y-5">
-          <div className="flex items-center gap-3 rounded-xl border border-line bg-[#fafbfc] p-3.5">
+          <div className="flex items-center gap-3 rounded-xl border border-line bg-white/40 p-3.5">
             <Avatar name={patient.name} size={44} />
             <div className="min-w-0 flex-1">
               <Link href={`/patients/${patient.id}`} className="text-[14px] font-semibold hover:text-accent">{patient.name}</Link>
@@ -64,7 +64,7 @@ export function AppointmentDrawer({ appt, onClose }: { appt: Appointment | null;
 
           <div>
             <h4 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-wide text-muted"><StickyNote className="size-3.5" />Notes</h4>
-            <p className="rounded-lg border border-line bg-[#fafbfc] p-3 text-[13px] leading-relaxed text-[#4a5058]">{a.notes}</p>
+            <p className="rounded-lg border border-line bg-white/40 p-3 text-[13px] leading-relaxed text-[#4a5058]">{a.notes}</p>
           </div>
 
           <div>

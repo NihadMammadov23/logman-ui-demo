@@ -46,7 +46,7 @@ function GlobalSearch() {
     : [];
   return (
     <div className="relative hidden w-full max-w-[360px] md:block">
-      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+      <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
       <input
         ref={ref}
         value={q}
@@ -54,13 +54,13 @@ function GlobalSearch() {
         onFocus={() => setFocus(true)}
         onBlur={() => setTimeout(() => setFocus(false), 120)}
         placeholder="Search patients, staff, invoices…"
-        className="h-9 w-full rounded-lg border border-line bg-white/80 pl-9 pr-14 text-[13px] shadow-[0_1px_2px_rgba(23,25,28,.03)] placeholder:text-[#a3a9b0] focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/10"
+        className="h-10 w-full rounded-full border border-white/80 bg-white/65 pl-10 pr-14 text-[13px] shadow-[0_2px_10px_-4px_rgba(30,50,90,.12)] backdrop-blur placeholder:text-[#a3a9b0] focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/10"
       />
-      <kbd className="pointer-events-none absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-0.5 rounded-md border border-line bg-[#fafbfc] px-1.5 py-0.5 text-[10.5px] font-medium text-muted">
+      <kbd className="pointer-events-none absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-0.5 rounded-full border border-line bg-white/60 px-1.5 py-0.5 text-[10.5px] font-medium text-muted">
         <Command className="size-2.5" />K
       </kbd>
       {focus && q.trim() && (
-        <div className="glass absolute left-0 right-0 top-full z-50 mt-2 rounded-xl p-1.5">
+        <div className="glass absolute left-0 right-0 top-full z-50 mt-2 rounded-2xl p-1.5">
           {results.length === 0 ? (
             <p className="px-3 py-4 text-center text-[12.5px] text-muted">No results for “{q}”</p>
           ) : (
@@ -86,8 +86,8 @@ export function Topbar() {
   const unread = notifications.filter((n) => n.unread);
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-20 border-b border-line bg-[#f7f8fa]/80 backdrop-blur-xl transition-[padding] duration-200", collapsed ? "lg:pl-[68px]" : "lg:pl-[248px]")}>
-      <div className="flex h-14 items-center gap-3 px-4 lg:px-6">
+    <header className={cn("fixed inset-x-0 top-0 z-20 bg-[#e9edf3]/55 backdrop-blur-xl transition-[padding] duration-200", collapsed ? "lg:pl-[92px]" : "lg:pl-[260px]")}>
+      <div className="flex h-16 items-center gap-3 px-4 lg:px-6">
         <button onClick={() => setMobileOpen(true)} aria-label="Open menu" className="rounded-md p-1.5 text-muted hover:bg-black/5 lg:hidden">
           <Menu className="size-5" />
         </button>
@@ -139,9 +139,9 @@ export function Topbar() {
           <Popover
             width={340}
             trigger={({ toggle }) => (
-              <button onClick={toggle} aria-label="Notifications" className="relative rounded-lg border border-line bg-white p-2 text-muted shadow-[0_1px_2px_rgba(23,25,28,.03)] transition-colors hover:text-ink">
+              <button onClick={toggle} aria-label="Notifications" className="relative flex size-10 items-center justify-center rounded-full border border-white/80 bg-white/65 text-muted shadow-[0_2px_10px_-4px_rgba(30,50,90,.12)] backdrop-blur transition-colors hover:bg-white hover:text-ink">
                 <Bell className="size-4" />
-                {unread.length > 0 && <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-danger ring-2 ring-white" />}
+                {unread.length > 0 && <span className="absolute right-2.5 top-2.5 size-2 rounded-full bg-danger ring-2 ring-white" />}
               </button>
             )}
           >
@@ -189,7 +189,7 @@ export function Topbar() {
             width={232}
             trigger={({ toggle }) => (
               <button onClick={toggle} aria-label="Account" className="rounded-full ring-offset-2 transition hover:ring-2 hover:ring-line">
-                <Avatar name="Rashad Mammadov" size={32} />
+                <Avatar name="Rashad Mammadov" size={40} />
               </button>
             )}
           >

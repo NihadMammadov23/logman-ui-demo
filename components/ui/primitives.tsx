@@ -15,12 +15,12 @@ export const Button = React.forwardRef<HTMLButtonElement, BtnProps>(
     <button
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 disabled:opacity-50",
-        size === "sm" ? "h-8 px-2.5 text-[12.5px]" : "h-9 px-3.5 text-[13px]",
-        variant === "primary" && "bg-accent text-white shadow-[0_1px_0_rgba(255,255,255,.12)_inset] hover:bg-accent-hover",
-        variant === "secondary" && "border border-line bg-white text-ink shadow-[0_1px_2px_rgba(23,25,28,.04)] hover:bg-[#fafbfc]",
-        variant === "ghost" && "text-muted hover:bg-black/[0.04] hover:text-ink",
-        variant === "danger" && "border border-line bg-white text-danger hover:bg-red-50",
+        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 disabled:opacity-50",
+        size === "sm" ? "h-8 px-3 text-[12.5px]" : "h-9 px-4 text-[13px]",
+        variant === "primary" && "bg-accent text-white shadow-[0_6px_16px_-6px_rgba(0,119,252,.6)] hover:bg-accent-hover",
+        variant === "secondary" && "border border-white/80 bg-white/70 text-ink shadow-[0_2px_8px_-2px_rgba(30,50,90,.1)] backdrop-blur hover:bg-white",
+        variant === "ghost" && "text-muted hover:bg-white/60 hover:text-ink",
+        variant === "danger" && "border border-white/80 bg-white/70 text-danger backdrop-blur hover:bg-red-50",
         className
       )}
       {...p}
@@ -32,16 +32,16 @@ Button.displayName = "Button";
 /* ---------- Card ---------- */
 export function Card({ className, children, ...p }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("rounded-xl border border-line bg-white shadow-[0_1px_2px_rgba(23,25,28,.03)]", className)} {...p}>
+    <div className={cn("glass-card rounded-3xl", className)} {...p}>
       {children}
     </div>
   );
 }
 export function CardHeader({ title, sub, right, className }: { title: string; sub?: string; right?: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("flex items-start justify-between gap-3 px-5 pt-4", className)}>
+    <div className={cn("flex items-start justify-between gap-3 px-6 pt-5", className)}>
       <div>
-        <h3 className="text-[13.5px] font-semibold tracking-tight text-ink">{title}</h3>
+        <h3 className="text-[15px] font-semibold tracking-tight text-ink">{title}</h3>
         {sub && <p className="mt-0.5 text-[12px] text-muted">{sub}</p>}
       </div>
       {right}
@@ -86,16 +86,16 @@ export function Avatar({ name, size = 32, className }: { name: string; size?: nu
 /* ---------- Tabs ---------- */
 export function Tabs<T extends string>({ tabs, value, onChange, className }: { tabs: { id: T; label: string; count?: number }[]; value: T; onChange: (v: T) => void; className?: string }) {
   return (
-    <div className={cn("flex items-center gap-1 overflow-x-auto border-b border-line scroll-thin", className)}>
+    <div className={cn("scroll-thin flex items-center gap-1 overflow-x-auto pb-1", className)}>
       {tabs.map((t) => (
         <button
           key={t.id}
           onClick={() => onChange(t.id)}
-          className={cn("relative -mb-px flex items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-[13px] font-medium transition-colors", value === t.id ? "text-ink" : "text-muted hover:text-ink")}
+          className={cn("relative flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors", value === t.id ? "text-accent" : "text-muted hover:text-ink")}
         >
-          {t.label}
-          {t.count !== undefined && <span className="num rounded-md bg-black/[0.05] px-1.5 text-[11px] text-muted">{t.count}</span>}
-          {value === t.id && <motion.span layoutId={`tab-${tabs[0].id}`} className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-accent" />}
+          {value === t.id && <motion.span layoutId={`tab-${tabs[0].id}`} className="absolute inset-0 rounded-full border border-white/80 bg-white/75 shadow-[0_2px_10px_-3px_rgba(30,50,90,.15)]" transition={{ type: "spring", damping: 30, stiffness: 380 }} />}
+          <span className="relative">{t.label}</span>
+          {t.count !== undefined && <span className="num relative rounded-full bg-black/[0.05] px-1.5 text-[11px] text-muted">{t.count}</span>}
         </button>
       ))}
     </div>
@@ -104,12 +104,12 @@ export function Tabs<T extends string>({ tabs, value, onChange, className }: { t
 
 export function Segmented<T extends string>({ options, value, onChange, className }: { options: { id: T; label: string }[]; value: T; onChange: (v: T) => void; className?: string }) {
   return (
-    <div className={cn("inline-flex rounded-lg bg-black/[0.045] p-0.5", className)}>
+    <div className={cn("inline-flex rounded-full border border-white/70 bg-white/40 p-0.5", className)}>
       {options.map((o) => (
         <button
           key={o.id}
           onClick={() => onChange(o.id)}
-          className={cn("rounded-md px-2.5 py-1 text-[12.5px] font-medium transition-all", value === o.id ? "bg-white text-ink shadow-[0_1px_2px_rgba(23,25,28,.08)]" : "text-muted hover:text-ink")}
+          className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium transition-all", value === o.id ? "bg-white text-accent shadow-[0_2px_6px_-2px_rgba(30,50,90,.15)]" : "text-muted hover:text-ink")}
         >
           {o.label}
         </button>
@@ -120,7 +120,7 @@ export function Segmented<T extends string>({ options, value, onChange, classNam
 
 /* ---------- Inputs ---------- */
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => (
-  <input ref={ref} className={cn("h-9 w-full rounded-lg border border-line bg-white px-3 text-[13px] text-ink shadow-[0_1px_2px_rgba(23,25,28,.03)] placeholder:text-[#a3a9b0] focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/10", className)} {...p} />
+  <input ref={ref} className={cn("h-9 w-full rounded-xl border border-white/80 bg-white/70 px-3 text-[13px] text-ink shadow-[0_1px_3px_rgba(30,50,90,.06)] backdrop-blur placeholder:text-[#a3a9b0] focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/10", className)} {...p} />
 ));
 Input.displayName = "Input";
 
@@ -135,7 +135,7 @@ export function SearchInput({ value, onChange, placeholder = "Search…", classN
 
 export function Select({ value, onChange, options, className }: { value: string; onChange: (v: string) => void; options: string[]; className?: string }) {
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value)} className={cn("h-9 rounded-lg border border-line bg-white px-2.5 pr-7 text-[13px] text-ink shadow-[0_1px_2px_rgba(23,25,28,.03)] focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/10", className)}>
+    <select value={value} onChange={(e) => onChange(e.target.value)} className={cn("h-9 rounded-xl border border-white/80 bg-white/70 px-2.5 pr-7 text-[13px] text-ink shadow-[0_1px_3px_rgba(30,50,90,.06)] backdrop-blur focus:border-accent/50 focus:outline-none focus:ring-2 focus:ring-accent/10", className)}>
       {options.map((o) => (
         <option key={o}>{o}</option>
       ))}
@@ -180,7 +180,7 @@ export function Drawer({ open, onClose, title, sub, children, footer, width = 46
             exit={{ x: 40, opacity: 0 }}
             transition={{ type: "spring", damping: 32, stiffness: 340 }}
             style={{ maxWidth: width }}
-            className="glass fixed inset-y-2 right-2 z-50 flex w-[calc(100%-1rem)] flex-col rounded-2xl !bg-white/90"
+            className="glass fixed inset-y-2 right-2 z-50 flex w-[calc(100%-1rem)] flex-col rounded-3xl"
           >
             <header className="flex items-start justify-between border-b border-line px-5 py-4">
               <div>
@@ -218,7 +218,7 @@ export function Modal({ open, onClose, title, sub, children, footer, width = 560
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.16 }}
             style={{ maxWidth: width }}
-            className="glass relative flex max-h-[90vh] w-full flex-col rounded-2xl !bg-white/95"
+            className="glass relative flex max-h-[90vh] w-full flex-col rounded-3xl"
           >
             <header className="flex items-start justify-between px-6 pt-5">
               <div>
@@ -259,7 +259,7 @@ export function Popover({ trigger, children, align = "right", width = 260 }: { t
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.12 }}
             style={{ width }}
-            className={cn("glass absolute top-full z-50 mt-2 rounded-xl p-1.5", align === "right" ? "right-0" : "left-0")}
+            className={cn("glass absolute top-full z-50 mt-2 rounded-2xl p-1.5", align === "right" ? "right-0" : "left-0")}
           >
             {children(() => setOpen(false))}
           </motion.div>
@@ -271,7 +271,7 @@ export function Popover({ trigger, children, align = "right", width = 260 }: { t
 
 export function MenuItem({ icon, children, onClick, active, danger }: { icon?: React.ReactNode; children: React.ReactNode; onClick?: () => void; active?: boolean; danger?: boolean }) {
   return (
-    <button onClick={onClick} className={cn("flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] transition-colors hover:bg-black/[0.04]", active && "bg-accent-soft/60", danger ? "text-danger" : "text-ink")}>
+    <button onClick={onClick} className={cn("flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] transition-colors hover:bg-black/[0.04]", active && "bg-accent-soft/60", danger ? "text-danger" : "text-ink")}>
       {icon && <span className="text-muted">{icon}</span>}
       <span className="flex-1">{children}</span>
     </button>
@@ -309,13 +309,13 @@ export const Table = ({ children, className }: { children: React.ReactNode; clas
   </div>
 );
 export const Th = ({ children, className }: { children?: React.ReactNode; className?: string }) => (
-  <th className={cn("whitespace-nowrap border-b border-line bg-[#fafbfc] px-4 py-2.5 text-[11.5px] font-medium uppercase tracking-wide text-muted", className)}>{children}</th>
+  <th className={cn("whitespace-nowrap border-b border-line px-4 py-3 text-[12px] font-medium text-muted", className)}>{children}</th>
 );
 export const Td = ({ children, className, ...p }: React.TdHTMLAttributes<HTMLTableCellElement>) => (
-  <td className={cn("whitespace-nowrap border-b border-line px-4 py-2.5 text-ink", className)} {...p}>{children}</td>
+  <td className={cn("whitespace-nowrap border-b border-line px-4 py-3 text-ink", className)} {...p}>{children}</td>
 );
 export const Tr = ({ children, onClick, className }: { children: React.ReactNode; onClick?: () => void; className?: string }) => (
-  <tr onClick={onClick} className={cn("transition-colors hover:bg-[#fafbfc] [&:last-child>td]:border-b-0", onClick && "cursor-pointer", className)}>{children}</tr>
+  <tr onClick={onClick} className={cn("transition-colors hover:bg-white/50 [&:last-child>td]:border-b-0", onClick && "cursor-pointer", className)}>{children}</tr>
 );
 
 /* ---------- Detail row ---------- */
