@@ -57,7 +57,7 @@ export function TransactionsPage() {
                 <Td className="text-muted">{t.party}</Td>
                 <Td><Badge tone="neutral" dot={false}>{t.category}</Badge></Td>
                 <Td className="text-muted">{t.method}</Td>
-                <Td className={`num text-right font-medium ${t.amount > 0 ? "text-[#1f7049]" : ""}`}>{t.amount > 0 ? "+" : "−"}{azn(Math.abs(t.amount))}</Td>
+                <Td className={`num text-right font-medium ${t.amount > 0 ? "text-[#005fcc]" : ""}`}>{t.amount > 0 ? "+" : "−"}{azn(Math.abs(t.amount))}</Td>
                 <Td><Badge tone={tone(t.status)}>{t.status}</Badge></Td>
               </Tr>
             ))}
@@ -72,7 +72,7 @@ export function TransactionsPage() {
           <div>
             <div className="rounded-xl border border-line bg-[#fafbfc] p-5 text-center">
               <p className="text-[12px] text-muted">{open.type === "Income" ? "Amount received" : "Amount paid"}</p>
-              <p className={`num mt-1 text-[30px] font-semibold tracking-tight ${open.amount > 0 ? "text-[#1f7049]" : ""}`}>{open.amount > 0 ? "+" : "−"}{azn(Math.abs(open.amount), { decimals: 2 })}</p>
+              <p className={`num mt-1 text-[30px] font-semibold tracking-tight ${open.amount > 0 ? "text-[#005fcc]" : ""}`}>{open.amount > 0 ? "+" : "−"}{azn(Math.abs(open.amount), { decimals: 2 })}</p>
               <div className="mt-2"><Badge tone={tone(open.status)}>{open.status}</Badge></div>
             </div>
             <div className="mt-5">

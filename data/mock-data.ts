@@ -227,9 +227,9 @@ export const invoices: Invoice[] = (() => {
 
 /* ---------- Expenses ---------- */
 export const expenseCategories = [
-  { name: "Salaries", amount: 21400, color: "#315F52" },
+  { name: "Salaries", amount: 21400, color: "#0077FC" },
   { name: "Rent", amount: 6800, color: "#5F8C7C" },
-  { name: "Medical supplies", amount: 4430, color: "#8DB3A4" },
+  { name: "Medical supplies", amount: 4430, color: "#66ADFD" },
   { name: "Equipment", amount: 2400, color: "#B9D2C6" },
   { name: "Marketing", amount: 1100, color: "#C7CCD2" },
   { name: "Utilities", amount: 640, color: "#DADEE3" },
@@ -251,8 +251,8 @@ export const revenueMonthly = ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
 }));
 
 export const apptStats = [
-  { name: "Completed", value: 276, color: "#315F52" },
-  { name: "Upcoming", value: 38, color: "#8DB3A4" },
+  { name: "Completed", value: 276, color: "#0077FC" },
+  { name: "Upcoming", value: 38, color: "#66ADFD" },
   { name: "Cancelled", value: 19, color: "#C7CCD2" },
   { name: "No-show", value: 9, color: "#D99A38" },
 ];
@@ -284,8 +284,8 @@ export const cashFlow = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"].map((label, i
 export const revenueByDoctor = doctors.map((d) => ({ name: d.name.replace("Dr. ", ""), value: d.revenue })).sort((a, b) => b.value - a.value);
 
 export const paymentMethods = [
-  { name: "Card", value: 58, color: "#315F52" },
-  { name: "Cash", value: 21, color: "#8DB3A4" },
+  { name: "Card", value: 58, color: "#0077FC" },
+  { name: "Cash", value: 21, color: "#66ADFD" },
   { name: "Bank transfer", value: 13, color: "#B9D2C6" },
   { name: "Insurance", value: 8, color: "#C7CCD2" },
 ];

@@ -26,7 +26,7 @@ export function Stat({ label, value, delta, invert, sub, spark }: { label: strin
       <div className="mt-2 flex items-end justify-between gap-2">
         <p className="num text-[22px] font-semibold leading-none tracking-tight text-ink">{value}</p>
         {delta !== undefined && (
-          <span className={cn("num inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11.5px] font-medium", good ? "bg-success/10 text-[#1f7049]" : "bg-danger/10 text-[#b84444]")}>
+          <span className={cn("num inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11.5px] font-medium", good ? "bg-success/10 text-[#005fcc]" : "bg-danger/10 text-[#b84444]")}>
             {delta >= 0 ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
             {Math.abs(delta).toFixed(1)}%
           </span>
@@ -44,7 +44,7 @@ function Spark({ data, good }: { data: number[]; good: boolean }) {
   const pts = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - ((v - min) / (max - min || 1)) * (h - 3) - 1.5}`).join(" ");
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="mt-3 h-[22px] w-full" preserveAspectRatio="none" aria-hidden>
-      <polyline points={pts} fill="none" stroke={good ? "#315F52" : "#D65C5C"} strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <polyline points={pts} fill="none" stroke={good ? "#0077FC" : "#D65C5C"} strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

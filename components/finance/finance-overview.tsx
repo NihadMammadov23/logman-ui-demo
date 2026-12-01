@@ -130,7 +130,7 @@ export function FinanceOverview() {
                   <Td className="num text-muted">{fmtDate(t.date)}</Td>
                   <Td>{t.description}</Td>
                   <Td className="text-muted">{t.party}</Td>
-                  <Td className={`num text-right font-medium ${t.amount < 0 ? "" : "text-[#1f7049]"}`}>{t.amount < 0 ? "−" : "+"}{azn(Math.abs(t.amount))}</Td>
+                  <Td className={`num text-right font-medium ${t.amount < 0 ? "" : "text-[#005fcc]"}`}>{t.amount < 0 ? "−" : "+"}{azn(Math.abs(t.amount))}</Td>
                 </Tr>
               ))}
             </tbody>

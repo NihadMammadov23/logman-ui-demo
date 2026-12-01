@@ -17,7 +17,7 @@ export const Button = React.forwardRef<HTMLButtonElement, BtnProps>(
       className={cn(
         "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 disabled:opacity-50",
         size === "sm" ? "h-8 px-2.5 text-[12.5px]" : "h-9 px-3.5 text-[13px]",
-        variant === "primary" && "bg-accent text-white shadow-[0_1px_0_rgba(255,255,255,.12)_inset] hover:bg-[#274e43]",
+        variant === "primary" && "bg-accent text-white shadow-[0_1px_0_rgba(255,255,255,.12)_inset] hover:bg-accent-hover",
         variant === "secondary" && "border border-line bg-white text-ink shadow-[0_1px_2px_rgba(23,25,28,.04)] hover:bg-[#fafbfc]",
         variant === "ghost" && "text-muted hover:bg-black/[0.04] hover:text-ink",
         variant === "danger" && "border border-line bg-white text-danger hover:bg-red-50",
@@ -51,7 +51,7 @@ export function CardHeader({ title, sub, right, className }: { title: string; su
 
 /* ---------- Badge ---------- */
 const tones = {
-  success: "bg-[#27865b]/10 text-[#1f7049] ring-[#27865b]/15",
+  success: "bg-[#0077fc]/10 text-[#005fcc] ring-[#0077fc]/15",
   warning: "bg-[#d99a38]/12 text-[#9a6a17] ring-[#d99a38]/20",
   danger: "bg-[#d65c5c]/10 text-[#b84444] ring-[#d65c5c]/15",
   neutral: "bg-black/[0.04] text-[#5c636b] ring-black/5",
@@ -70,7 +70,7 @@ export function Badge({ tone = "neutral", children, dot = true, className }: { t
 
 /* ---------- Avatar ---------- */
 const avatarBg = ["#E4EEE9", "#EAE8F0", "#F1E9E1", "#E3EAF0", "#EFE5E8", "#E8EDDF"];
-const avatarFg = ["#315F52", "#5B5675", "#8A5F3A", "#41607A", "#80465A", "#57663A"];
+const avatarFg = ["#0077FC", "#5B5675", "#8A5F3A", "#41607A", "#80465A", "#3D5A80"];
 export function Avatar({ name, size = 32, className }: { name: string; size?: number; className?: string }) {
   const i = name.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % avatarBg.length;
   return (

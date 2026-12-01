@@ -7,13 +7,13 @@
   --color-muted: #77817c;
 
   /* Logman Brand */
-  --color-accent: #176b52;
-  --color-accent-soft: #e5f2ec;
-  --color-accent-hover: #124c3d;
+  --color-accent: #0077fc;
+  --color-accent-soft: #e6f1ff;
+  --color-accent-hover: #005fcc;
 
   /* Status Colors */
   --color-line: #e8edea;
-  --color-success: #24966b;
+  --color-success: #0077fc;
   --color-warning: #d99a38;
   --color-danger: #d65c5c;
 

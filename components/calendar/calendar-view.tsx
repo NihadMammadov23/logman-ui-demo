@@ -16,7 +16,7 @@ const NOW = "11:20";
 const START_H = 8, END_H = 19, HOUR_PX = 68;
 
 const catStyle: Record<Service["category"], { bg: string; bar: string; text: string }> = {
-  Dental: { bg: "#E8F1EC", bar: "#315F52", text: "#24473D" },
+  Dental: { bg: "#E6F1FF", bar: "#0077FC", text: "#004A9F" },
   Dermatology: { bg: "#E9EEF3", bar: "#5B7A94", text: "#2F475A" },
   Aesthetic: { bg: "#F3EDE4", bar: "#B08A5B", text: "#5E4727" },
   Laser: { bg: "#EEEBF2", bar: "#7E7596", text: "#463F5C" },

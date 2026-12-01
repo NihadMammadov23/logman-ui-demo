@@ -62,11 +62,11 @@ export const ROUTE_TITLES: Record<string, string> = {
   reports: "Reports", settings: "Settings",
 };
 
-/* Chart palette — restrained, green-led with neutrals */
+/* Chart palette — restrained, blue-led with neutrals */
 export const CHART = {
-  primary: "#315F52",
-  soft: "#8DB3A4",
-  pale: "#DDEBE4",
+  primary: "#0077FC",
+  soft: "#66ADFD",
+  pale: "#D9EAFF",
   grey: "#B9BFC7",
   ink: "#17191C",
   warn: "#D99A38",
